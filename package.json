@@ -1,0 +1,26 @@
+{
+  "name": "cards-club",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two card games on one hosted table: blackjack and no-limit Texas Hold'em.",
+  "type": "module",
+  "scripts": {
+    "preview": "wrangler dev",
+    "preview:local": "wrangler dev --local",
+    "deploy": "wrangler deploy --config wrangler.jsonc",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "servertest": "esbuild --bundle --platform=node --outfile=scripts/servertest.js scripts/servertest.ts && node scripts/servertest.js"
+  },
+  "dependencies": {
+    "@freebuff/cloudflare-worker": "^0.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^2025.02.1",
+    "@types/estree": "^1.0.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.0",
+    "wrangler": "^3.100.0"
+  }
+}
